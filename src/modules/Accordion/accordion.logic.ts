@@ -16,12 +16,23 @@ function setOpen(root: HTMLElement, open: boolean) {
   panel.inert = !open
 }
 
+export interface AccordionOptions {
+  /**
+   * Whether an opened accordion closes again once the page scrolls on.
+   * Needed where cards have a fixed height (the desktop card stack), so
+   * expanded content never makes a card scroll inside. Checked on scroll.
+   */
+  closeOnScroll?: () => boolean
+}
+
 /**
- * Collapses every `[data-accordion]` and makes its button toggle it. An
- * opened accordion closes again once the page scrolls on, so expanded
- * content never makes a card scroll inside. Returns a cleanup function.
+ * Collapses every `[data-accordion]` and makes its button toggle it.
+ * Returns a cleanup function.
  */
-export function initAccordions(root: ParentNode = document): () => void {
+export function initAccordions(
+  root: ParentNode = document,
+  { closeOnScroll = () => true }: AccordionOptions = {},
+): () => void {
   const accordions = [...root.querySelectorAll<HTMLElement>('[data-accordion]')]
   let openedAt: number | null = null
 
@@ -46,6 +57,7 @@ export function initAccordions(root: ParentNode = document): () => void {
   const onScroll = () => {
     if (
       openedAt !== null &&
+      closeOnScroll() &&
       Math.abs(window.scrollY - openedAt) > CLOSE_AFTER_SCROLL
     ) {
       closeAll()

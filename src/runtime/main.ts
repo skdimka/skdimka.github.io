@@ -8,7 +8,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 // Client entry: enhances server-rendered markup. No framework hydration.
 // Sliders handle reduced motion themselves (no autoplay, instant swipes).
 initSliders()
-initAccordions()
+// Auto-close only matters for the fixed-height cards of the desktop stack.
+initAccordions(document, {
+  closeOnScroll: () => window.matchMedia(STACK_QUERY).matches,
+})
 
 const reducedMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)',
