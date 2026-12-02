@@ -40,6 +40,9 @@ import volgsmuHero from '@/assets/projects/volgsmu/01-hero.jpg'
 import volgsmuPrograms from '@/assets/projects/volgsmu/02-programs.jpg'
 import volgsmuStudentLife from '@/assets/projects/volgsmu/03-student-life.jpg'
 import volgsmuStats from '@/assets/projects/volgsmu/04-stats.jpg'
+import ostatokOverview from '@/assets/projects/ostatok/01-overview.jpg'
+import ostatokHomePlanFact from '@/assets/projects/ostatok/02-home-plan-fact.jpg'
+import ostatokPlanEntry from '@/assets/projects/ostatok/03-plan-entry.jpg'
 
 export const links = {
   telegram: 'https://t.me/Skdimkaa',
@@ -124,6 +127,49 @@ const en: SiteContent = {
     cv: '/Dmitrii_Skopintsev_CV.pdf',
   },
   projects: [
+    {
+      title: 'Ostatok: paycheck-to-paycheck budget app',
+      links: ['https://github.com/skdimka/ostatok'],
+      role: 'My own product, built solo end to end: idea and spec, clickable prototype, domain logic, NestJS API with PostgreSQL, React PWA, tests, CI and production deploy.',
+      summary:
+        'A personal budget app built around one number: how much money is left over the plan, or missing, until the next paycheck. Installable PWA for iPhone and Android with its own backend; works offline.',
+      highlights: [
+        'Periods from paycheck to paycheck: one or two paydays a month, payday moved to a working day by the Russian production calendar',
+        'Plan vs. actual by category, plan templates, “Build automatically” from average spending of similar periods, carry-over of unpaid items',
+        'Bank statement import (CSV and PDF): recognizes already recorded operations and transfers between own accounts, groups unknown payees so one answer covers the group',
+        'Shared budget for two with invitations, goals, savings jars and debts, reports and charts',
+        'Sync to the user’s own Google Sheet via Apps Script: a DB trigger writes the queue, delivery with retries',
+        'Turborepo monorepo: framework-free domain core, shared zod contracts for API and web, Vitest unit and e2e tests against a real database',
+        'Production on Docker Compose (Postgres, API, Caddy, daily backups); CSP and security headers, login rate limiting, audit and gitleaks in CI',
+      ],
+      stack: [
+        'React 19',
+        'TypeScript',
+        'Vite',
+        'TanStack Query',
+        'NestJS',
+        'Prisma',
+        'PostgreSQL',
+        'zod',
+        'Turborepo',
+        'Docker',
+        'PWA',
+      ],
+      slides: [
+        {
+          image: ostatokOverview,
+          caption: 'Home, plan vs. actual, period plan and quick entry',
+        },
+        {
+          image: ostatokHomePlanFact,
+          caption: 'The leftover until payday and plan vs. actual by category',
+        },
+        {
+          image: ostatokPlanEntry,
+          caption: 'Period plan and quick entry with its own keypad',
+        },
+      ],
+    },
     {
       title: 'Grant program personal account: surveys module',
       links: [],
@@ -491,6 +537,36 @@ const ru: SiteContent = {
   projects: [
     {
       ...en.projects[0],
+      title: 'Остаток: бюджет от зарплаты до зарплаты',
+      role: 'Мой собственный продукт, сделанный в одиночку от начала до конца: идея и спецификация, кликабельный прототип, доменная логика, API на NestJS с PostgreSQL, PWA на React, тесты, CI и продакшен-деплой.',
+      summary:
+        'Личный бюджет, построенный вокруг одного числа: сколько денег остаётся сверх плана или не хватает до следующей зарплаты. PWA для iPhone и Android с собственным бэкендом, работает офлайн.',
+      highlights: [
+        'Периоды от зарплаты до зарплаты: одна или две зарплаты в месяц, перенос дня выплаты на рабочий день по производственному календарю РФ',
+        'План и факт по категориям, шаблоны плана, «Составить автоматически» по средним тратам похожих периодов, перенос неоплаченного',
+        'Импорт выписок (CSV и PDF): узнаёт уже записанные операции и переводы между своими счетами, группирует непонятных получателей — один ответ на всю группу',
+        'Общий бюджет на двоих с приглашениями, цели, копилки и долги, отчёты и графики',
+        'Выгрузка в свою Google Таблицу через Apps Script: очередь в БД пишет триггер, доставка с повторами',
+        'Монорепозиторий на Turborepo: доменное ядро без фреймворков, общие zod-контракты для API и фронта, unit- и e2e-тесты на Vitest с настоящей БД',
+        'Продакшен на Docker Compose (Postgres, API, Caddy, ежедневные бэкапы); CSP и заголовки безопасности, лимит попыток входа, аудит и gitleaks в CI',
+      ],
+      slides: [
+        {
+          image: ostatokOverview,
+          caption: 'Главная, план и факт, план периода и быстрый ввод',
+        },
+        {
+          image: ostatokHomePlanFact,
+          caption: 'Остаток до зарплаты и план-факт по категориям',
+        },
+        {
+          image: ostatokPlanEntry,
+          caption: 'План периода и быстрый ввод со своей клавиатурой',
+        },
+      ],
+    },
+    {
+      ...en.projects[1],
       title: 'Личный кабинет грантовой программы: модуль опросов',
       role: 'Сделал с нуля модуль опросов в React-приложении команды: страницы, контролы вопросов, слой API и моки; плюс доработки дашборда и мероприятий.',
       summary:
@@ -504,7 +580,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[1],
+      ...en.projects[2],
       title: 'Центр технологического лидерства',
       role: 'Сделал оба сайта с нуля: вёрстка из Figma точно по макету, адаптив от мобильных до широких экранов, все анимации и интерактивные страницы.',
       summary:
@@ -537,7 +613,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[2],
+      ...en.projects[3],
       title: 'Модернизация сайта МТППК',
       role: 'Подключился к проекту на ходу и довёл его до публичной версии: доделывал и переделывал модули за коллегами, добавлял новый функционал, правил мобильную вёрстку.',
       summary:
@@ -564,7 +640,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[3],
+      ...en.projects[4],
       title: 'Админ-панель ИИ-ассистента',
       role: 'Создал проект с нуля и сделал всю админ-панель: архитектура, авторизация, слой API и страницы.',
       summary:
@@ -578,7 +654,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[4],
+      ...en.projects[5],
       title: 'Российский государственный университет социальных технологий',
       role: 'Основной frontend-разработчик с первого коммита: дизайн-система, большинство страниц и модулей и вся работа по доступности — около 190 из 240 коммитов.',
       summary:
@@ -604,7 +680,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[5],
+      ...en.projects[6],
       title: 'Сайт и медиапортал Томского НИМЦ',
       role: 'Frontend-разработчик в команде из двух человек: свои блоки и разделы на основном сайте, затем доработки и новый функционал на медиапортале.',
       summary:
@@ -628,7 +704,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[6],
+      ...en.projects[7],
       title: 'Тюменский ГМУ: чат-бот для абитуриентов',
       role: 'Сделал чат-бот для абитуриентов на React поверх заготовки от тимлида; позже добавлял на сайт попапы и блоки. Остальной сайт делали коллеги.',
       summary:
@@ -646,7 +722,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[7],
+      ...en.projects[8],
       title: 'Портал абитуриента ВолгГМУ',
       role: 'Мой проект от начала до релиза; для ускорения отдельные блоки отдавал коллегам.',
       summary:
@@ -668,7 +744,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[8],
+      ...en.projects[9],
       title: 'Портал ДПО Приамурского университета им. Шолом-Алейхема',
       role: 'Единственный frontend-разработчик: адаптировал шаблон образовательной платформы компании под университет, сделал страницы и экраны личного кабинета.',
       summary:
@@ -687,7 +763,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[9],
+      ...en.projects[10],
       title: 'МИЭТ: сайт абитуриентов и основной сайт',
       role: 'На сайте абитуриентов сделал с нуля интерактивный блок подбора профессии, на основном сайте — первые версии страниц оргструктуры и контактов. Остальное делали коллеги.',
       summary:
@@ -716,7 +792,7 @@ const ru: SiteContent = {
       ],
     },
     {
-      ...en.projects[10],
+      ...en.projects[11],
       title: 'Челябинский государственный университет',
       role: 'Собрал главную страницу и сделал несколько её блоков; остальной сайт делали коллеги.',
       summary:
