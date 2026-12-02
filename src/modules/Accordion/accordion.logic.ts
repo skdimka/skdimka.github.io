@@ -56,7 +56,12 @@ export function initAccordions(root: ParentNode = document): () => void {
     .map((el) => el.querySelector<HTMLButtonElement>('.accordion__toggle'))
     .filter((el): el is HTMLButtonElement => el !== null)
 
+  // Collapse instantly on start: an animated collapse keeps changing the
+  // page height after scroll-driven effects have measured their positions.
+  accordions.forEach((el) => el.classList.add('is-instant'))
   closeAll()
+  void document.documentElement.offsetHeight
+  accordions.forEach((el) => el.classList.remove('is-instant'))
   toggles.forEach((btn) => btn.addEventListener('click', onClick))
   window.addEventListener('scroll', onScroll, { passive: true })
 

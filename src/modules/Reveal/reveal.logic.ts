@@ -22,11 +22,13 @@ export function initReveal(
       .filter((el) => !skip?.(el))
       .forEach((el) => {
         gsap.from(el, {
-          y: 32,
+          y: 24,
           opacity: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          duration: 0.5,
+          ease: 'power2.out',
+          // Start as soon as the top edge enters the viewport: on phones a
+          // later start leaves an empty gap where a tall card should be.
+          scrollTrigger: { trigger: el, start: 'top bottom', once: true },
         })
       })
   })

@@ -53,6 +53,11 @@
     transition: padding-top 0.35s ease;
   }
 
+  &.is-instant &__panel,
+  &.is-instant &__inner {
+    transition: none;
+  }
+
   &.is-collapsed &__panel {
     grid-template-rows: 0fr;
   }
