@@ -34,7 +34,7 @@ export const ui = {
     'skills.title': 'Skills',
     'contact.title': "Let's work together",
     'contact.text':
-      'Open to frontend roles — remote, hybrid or with relocation. The fastest way to reach me is Telegram.',
+      'Open to product builder, fullstack and frontend roles — remote, hybrid or with relocation. The fastest way to reach me is Telegram.',
     'footer.built': 'Built with Astro and GSAP.',
   },
   ru: {
@@ -57,7 +57,7 @@ export const ui = {
     'skills.title': 'Навыки',
     'contact.title': 'Давайте работать вместе',
     'contact.text':
-      'Рассматриваю frontend-позиции — удалённо, гибрид или с релокацией. Быстрее всего отвечаю в Telegram.',
+      'Рассматриваю позиции product builder, fullstack и frontend — удалённо, гибрид или с релокацией. Быстрее всего отвечаю в Telegram.',
     'footer.built': 'Сделано на Astro и GSAP.',
   },
 } as const satisfies Record<Lang, Record<string, string>>

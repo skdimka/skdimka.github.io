@@ -120,9 +120,9 @@ const skillItems = {
 const en: SiteContent = {
   profile: {
     name: 'Dmitrii Skopintsev',
-    role: 'Frontend Developer',
+    role: 'Product Builder',
     tagline:
-      'I build fast, accessible interfaces with React and TypeScript — and like to make them move.',
+      'I take products from idea to production: React and TypeScript on the front, NestJS and PostgreSQL behind it — fast, accessible and alive.',
     location: 'Tomsk, Russia · open to relocation',
     cv: '/Dmitrii_Skopintsev_CV.pdf',
   },
@@ -528,9 +528,9 @@ const en: SiteContent = {
 const ru: SiteContent = {
   profile: {
     name: 'Дмитрий Скопинцев',
-    role: 'Frontend-разработчик',
+    role: 'Product Builder',
     tagline:
-      'Делаю быстрые и доступные интерфейсы на React и TypeScript — и люблю, когда они двигаются.',
+      'Довожу продукты от идеи до продакшена: React и TypeScript на фронте, NestJS и PostgreSQL за ним — быстрые, доступные и живые.',
     location: 'Томск, Россия · готов к переезду',
     cv: '/Skopintsev_Dmitrii_CV_RU.pdf',
   },
