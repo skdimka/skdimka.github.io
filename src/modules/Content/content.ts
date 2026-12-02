@@ -123,7 +123,7 @@ const en: SiteContent = {
     role: 'Product Builder',
     tagline:
       'I take products from idea to production: React and TypeScript on the front, NestJS and PostgreSQL behind it — fast, accessible and alive.',
-    location: 'Tomsk, Russia · open to relocation',
+    location: 'Almaty, Kazakhstan · open to relocation',
     cv: '/Dmitrii_Skopintsev_CV.pdf',
   },
   projects: [
@@ -531,7 +531,7 @@ const ru: SiteContent = {
     role: 'Product Builder',
     tagline:
       'Довожу продукты от идеи до продакшена: React и TypeScript на фронте, NestJS и PostgreSQL за ним — быстрые, доступные и живые.',
-    location: 'Томск, Россия · готов к переезду',
+    location: 'Алматы, Казахстан · готов к переезду',
     cv: '/Skopintsev_Dmitrii_CV_RU.pdf',
   },
   projects: [
